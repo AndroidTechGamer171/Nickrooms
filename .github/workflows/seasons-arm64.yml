@@ -1,1 +1,23 @@
+name: Seasons ARM64 Build
 
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Nickrooms
+        uses: actions/checkout@v4
+
+      - name: Checkout Slingshot Recomp
+        uses: actions/checkout@v4
+        with:
+          repository: Berny23/slingshot-animals-recomp
+          path: slingshot-animals-recomp
+
+      - name: Check build source
+        run: |
+          cd slingshot-animals-recomp
+          git describe --tags --always
+          grep -R "slingshot_android_apk" -n games
